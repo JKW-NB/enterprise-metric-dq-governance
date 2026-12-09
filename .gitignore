@@ -1,0 +1,9 @@
+# Raw and processed data artifacts (reproducible via scripts)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

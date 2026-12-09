@@ -1,0 +1,785 @@
+{
+  "dataset_overview": {
+    "raw_oms_rows": 10046,
+    "clean_oms_rows": 9984,
+    "clean_unique_orders": 5005,
+    "crm_raw_region_variants": 14,
+    "crm_clean_region_variants": 4,
+    "erp_recon_diff_orders": 24,
+    "erp_recon_diff_total_amt": 3829.04
+  },
+  "reconciliation_waterfall_2017": {
+    "focus_year": 2017,
+    "raw_ops_gmv_dirty": 806642.22,
+    "minus_test_orders": -73598.93,
+    "minus_dup_rows": -324.48,
+    "adjust_invalid_val": 310.0,
+    "std_ops_gmv_clean": 733028.82,
+    "minus_returns": -80489.72,
+    "cutoff_carried_from_2016": 2814.55,
+    "cutoff_deferred_to_2018": -4487.92,
+    "net_cutoff_timing_diff": -1673.37,
+    "theoretical_finance_revenue": 650865.73,
+    "erp_missing_orders_amt": -4066.49,
+    "erp_amount_variance_amt": -99.58,
+    "erp_total_system_gap": -4066.89,
+    "actual_erp_revenue": 646798.84,
+    "total_raw_vs_erp_gap": 159843.38,
+    "total_gap_pct_of_erp": 24.71
+  },
+  "data_governance_dqc": {
+    "weighted_score_before": 98.84,
+    "weighted_score_after": 99.91,
+    "score_lift": 1.07,
+    "p0_failed_rows_before": 104,
+    "rules": [
+      {
+        "rule_id": "DQ-01",
+        "dimension": "唯一性",
+        "severity": "P0",
+        "sla_hours": 2,
+        "table_name": "ods_oms_orders",
+        "rule_desc": "OMS 订单明细主键(Row ID)存在重复同步记录",
+        "data_owner": "订单中心研发团队",
+        "checked_rows": 10046,
+        "failed_rows": 14.0,
+        "pass_rate": 99.86,
+        "weight": 3,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-02",
+        "dimension": "准确性(业务隔离)",
+        "severity": "P0",
+        "sla_hours": 2,
+        "table_name": "ods_oms_orders",
+        "rule_desc": "内部测试账号(TEST_CUST/QA_INTERNAL)订单混入生产销售表，虚增 GMV",
+        "data_owner": "运营数据团队",
+        "checked_rows": 10046,
+        "failed_rows": 38.0,
+        "pass_rate": 99.62,
+        "weight": 3,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-03",
+        "dimension": "准确性",
+        "severity": "P0",
+        "sla_hours": 2,
+        "table_name": "ods_oms_orders",
+        "rule_desc": "订单销售额(Sales) <= 0 或商品数量(Quantity) <= 0",
+        "data_owner": "订单中心研发团队",
+        "checked_rows": 10046,
+        "failed_rows": 10.0,
+        "pass_rate": 99.9,
+        "weight": 3,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-04",
+        "dimension": "准确性",
+        "severity": "P0",
+        "sla_hours": 2,
+        "table_name": "ods_oms_orders",
+        "rule_desc": "发货日期(Ship Date)早于下单日期(Order Date)时间倒挂",
+        "data_owner": "仓储物流团队",
+        "checked_rows": 10046,
+        "failed_rows": 18.0,
+        "pass_rate": 99.82,
+        "weight": 3,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-05",
+        "dimension": "跨系统一致性(业财)",
+        "severity": "P0",
+        "sla_hours": 2,
+        "table_name": "ods_erp_finance_ledger",
+        "rule_desc": "OMS 有效非退货订单在 ERP 财务实收总账中缺失(漏入账风险)",
+        "data_owner": "财务结算与ERP团队",
+        "checked_rows": 4616,
+        "failed_rows": 12.0,
+        "pass_rate": 99.74,
+        "weight": 3,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-06",
+        "dimension": "跨系统一致性(业财)",
+        "severity": "P0",
+        "sla_hours": 2,
+        "table_name": "ods_erp_finance_ledger",
+        "rule_desc": "OMS 与 ERP 已关联订单实收金额差异超过 1%(金额尾差异常)",
+        "data_owner": "财务结算与ERP团队",
+        "checked_rows": 4604,
+        "failed_rows": 12.0,
+        "pass_rate": 99.74,
+        "weight": 3,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-07",
+        "dimension": "一致性(主数据)",
+        "severity": "P1",
+        "sla_hours": 24,
+        "table_name": "ods_crm_customers",
+        "rule_desc": "CRM 客户区域(Region)未命中标准四大域(East/West/Central/South)",
+        "data_owner": "CRM主数据管理员",
+        "checked_rows": 787,
+        "failed_rows": 55.0,
+        "pass_rate": 93.01,
+        "weight": 2,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-08",
+        "dimension": "一致性(主数据)",
+        "severity": "P1",
+        "sla_hours": 24,
+        "table_name": "ods_crm_customers",
+        "rule_desc": "CRM 客户分层(Segment)存在别名/大小写不规范写法",
+        "data_owner": "CRM主数据管理员",
+        "checked_rows": 787,
+        "failed_rows": 29.0,
+        "pass_rate": 96.32,
+        "weight": 2,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-09",
+        "dimension": "一致性(外键)",
+        "severity": "P1",
+        "sla_hours": 24,
+        "table_name": "ods_oms_orders",
+        "rule_desc": "OMS 正常订单客户 ID 在 CRM 客户主表中不存在(孤儿客户)",
+        "data_owner": "CRM与订单协同团队",
+        "checked_rows": 793,
+        "failed_rows": 6.0,
+        "pass_rate": 99.24,
+        "weight": 2,
+        "post_pass_rate": 100.0
+      },
+      {
+        "rule_id": "DQ-10",
+        "dimension": "完整性",
+        "severity": "P2",
+        "sla_hours": 72,
+        "table_name": "ods_crm_customers",
+        "rule_desc": "CRM 客户分层(Segment)为空值，影响分客群经营分析",
+        "data_owner": "销售运营团队",
+        "checked_rows": 787,
+        "failed_rows": 18.0,
+        "pass_rate": 97.71,
+        "weight": 1,
+        "post_pass_rate": 97.71
+      }
+    ],
+    "crm_region_fragmentation": [
+      {
+        "Region": "West",
+        "cnt": 238
+      },
+      {
+        "Region": "East",
+        "cnt": 201
+      },
+      {
+        "Region": "Central",
+        "cnt": 173
+      },
+      {
+        "Region": "South",
+        "cnt": 120
+      },
+      {
+        "Region": "美西-West",
+        "cnt": 7
+      },
+      {
+        "Region": "east ",
+        "cnt": 7
+      },
+      {
+        "Region": "美东-East",
+        "cnt": 6
+      },
+      {
+        "Region": "WEST",
+        "cnt": 6
+      },
+      {
+        "Region": "CENTRAL",
+        "cnt": 6
+      },
+      {
+        "Region": "south ",
+        "cnt": 6
+      },
+      {
+        "Region": "中部-Central",
+        "cnt": 5
+      },
+      {
+        "Region": "SOUTH",
+        "cnt": 5
+      },
+      {
+        "Region": "EAST",
+        "cnt": 5
+      },
+      {
+        "Region": "west",
+        "cnt": 2
+      }
+    ]
+  },
+  "thirty_day_ops_trend": {
+    "phase_comparison": [
+      {
+        "phase": "治理上线前(D1-D15)",
+        "avg_dq_score": 88.64,
+        "total_p0": 58,
+        "avg_p1": 11.8,
+        "avg_sla_met_pct": 60.83,
+        "avg_mttr_hours": 20.03
+      },
+      {
+        "phase": "治理上线后(D16-D30)",
+        "avg_dq_score": 96.85,
+        "total_p0": 3,
+        "avg_p1": 4.53,
+        "avg_sla_met_pct": 91.52,
+        "avg_mttr_hours": 3.66
+      }
+    ],
+    "daily_series": [
+      {
+        "monitor_date": "2026-11-01",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 88.76,
+        "p0_incidents": 4,
+        "p1_incidents": 9,
+        "p2_incidents": 21,
+        "sla_met_rate_pct": 61.2,
+        "avg_mttr_hours": 15.3
+      },
+      {
+        "monitor_date": "2026-11-02",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 86.55,
+        "p0_incidents": 3,
+        "p1_incidents": 13,
+        "p2_incidents": 14,
+        "sla_met_rate_pct": 56.5,
+        "avg_mttr_hours": 17.7
+      },
+      {
+        "monitor_date": "2026-11-03",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 86.76,
+        "p0_incidents": 2,
+        "p1_incidents": 14,
+        "p2_incidents": 15,
+        "sla_met_rate_pct": 57.0,
+        "avg_mttr_hours": 24.3
+      },
+      {
+        "monitor_date": "2026-11-04",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 87.7,
+        "p0_incidents": 4,
+        "p1_incidents": 15,
+        "p2_incidents": 19,
+        "sla_met_rate_pct": 61.8,
+        "avg_mttr_hours": 16.7
+      },
+      {
+        "monitor_date": "2026-11-05",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 88.1,
+        "p0_incidents": 4,
+        "p1_incidents": 14,
+        "p2_incidents": 14,
+        "sla_met_rate_pct": 63.9,
+        "avg_mttr_hours": 21.9
+      },
+      {
+        "monitor_date": "2026-11-06",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 89.89,
+        "p0_incidents": 3,
+        "p1_incidents": 12,
+        "p2_incidents": 16,
+        "sla_met_rate_pct": 65.9,
+        "avg_mttr_hours": 26.8
+      },
+      {
+        "monitor_date": "2026-11-07",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 87.67,
+        "p0_incidents": 5,
+        "p1_incidents": 11,
+        "p2_incidents": 18,
+        "sla_met_rate_pct": 61.8,
+        "avg_mttr_hours": 16.8
+      },
+      {
+        "monitor_date": "2026-11-08",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 90.36,
+        "p0_incidents": 3,
+        "p1_incidents": 15,
+        "p2_incidents": 18,
+        "sla_met_rate_pct": 54.7,
+        "avg_mttr_hours": 16.4
+      },
+      {
+        "monitor_date": "2026-11-09",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 90.06,
+        "p0_incidents": 5,
+        "p1_incidents": 12,
+        "p2_incidents": 13,
+        "sla_met_rate_pct": 65.2,
+        "avg_mttr_hours": 17.1
+      },
+      {
+        "monitor_date": "2026-11-10",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 90.16,
+        "p0_incidents": 2,
+        "p1_incidents": 8,
+        "p2_incidents": 20,
+        "sla_met_rate_pct": 63.2,
+        "avg_mttr_hours": 21.5
+      },
+      {
+        "monitor_date": "2026-11-11",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 90.29,
+        "p0_incidents": 5,
+        "p1_incidents": 9,
+        "p2_incidents": 12,
+        "sla_met_rate_pct": 64.4,
+        "avg_mttr_hours": 16.5
+      },
+      {
+        "monitor_date": "2026-11-12",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 89.11,
+        "p0_incidents": 4,
+        "p1_incidents": 10,
+        "p2_incidents": 17,
+        "sla_met_rate_pct": 56.7,
+        "avg_mttr_hours": 21.5
+      },
+      {
+        "monitor_date": "2026-11-13",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 90.76,
+        "p0_incidents": 5,
+        "p1_incidents": 14,
+        "p2_incidents": 18,
+        "sla_met_rate_pct": 56.4,
+        "avg_mttr_hours": 27.6
+      },
+      {
+        "monitor_date": "2026-11-14",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 86.59,
+        "p0_incidents": 5,
+        "p1_incidents": 11,
+        "p2_incidents": 12,
+        "sla_met_rate_pct": 66.4,
+        "avg_mttr_hours": 18.5
+      },
+      {
+        "monitor_date": "2026-11-15",
+        "phase": "治理上线前(D1-D15)",
+        "daily_dq_score": 86.77,
+        "p0_incidents": 4,
+        "p1_incidents": 10,
+        "p2_incidents": 16,
+        "sla_met_rate_pct": 57.4,
+        "avg_mttr_hours": 21.8
+      },
+      {
+        "monitor_date": "2026-11-16",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 94.12,
+        "p0_incidents": 1,
+        "p1_incidents": 7,
+        "p2_incidents": 10,
+        "sla_met_rate_pct": 85.9,
+        "avg_mttr_hours": 4.9
+      },
+      {
+        "monitor_date": "2026-11-17",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 94.98,
+        "p0_incidents": 1,
+        "p1_incidents": 6,
+        "p2_incidents": 10,
+        "sla_met_rate_pct": 88.1,
+        "avg_mttr_hours": 5.3
+      },
+      {
+        "monitor_date": "2026-11-18",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 95.14,
+        "p0_incidents": 1,
+        "p1_incidents": 7,
+        "p2_incidents": 9,
+        "sla_met_rate_pct": 88.3,
+        "avg_mttr_hours": 4.5
+      },
+      {
+        "monitor_date": "2026-11-19",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 95.43,
+        "p0_incidents": 0,
+        "p1_incidents": 7,
+        "p2_incidents": 9,
+        "sla_met_rate_pct": 88.4,
+        "avg_mttr_hours": 4.9
+      },
+      {
+        "monitor_date": "2026-11-20",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 95.66,
+        "p0_incidents": 0,
+        "p1_incidents": 6,
+        "p2_incidents": 8,
+        "sla_met_rate_pct": 88.5,
+        "avg_mttr_hours": 4.2
+      },
+      {
+        "monitor_date": "2026-11-21",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 96.45,
+        "p0_incidents": 0,
+        "p1_incidents": 6,
+        "p2_incidents": 9,
+        "sla_met_rate_pct": 90.9,
+        "avg_mttr_hours": 4.0
+      },
+      {
+        "monitor_date": "2026-11-22",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 96.79,
+        "p0_incidents": 0,
+        "p1_incidents": 5,
+        "p2_incidents": 7,
+        "sla_met_rate_pct": 90.4,
+        "avg_mttr_hours": 4.1
+      },
+      {
+        "monitor_date": "2026-11-23",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 96.86,
+        "p0_incidents": 0,
+        "p1_incidents": 4,
+        "p2_incidents": 7,
+        "sla_met_rate_pct": 90.5,
+        "avg_mttr_hours": 4.1
+      },
+      {
+        "monitor_date": "2026-11-24",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 97.62,
+        "p0_incidents": 0,
+        "p1_incidents": 3,
+        "p2_incidents": 7,
+        "sla_met_rate_pct": 91.9,
+        "avg_mttr_hours": 3.2
+      },
+      {
+        "monitor_date": "2026-11-25",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 97.51,
+        "p0_incidents": 0,
+        "p1_incidents": 3,
+        "p2_incidents": 6,
+        "sla_met_rate_pct": 93.1,
+        "avg_mttr_hours": 3.0
+      },
+      {
+        "monitor_date": "2026-11-26",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 97.76,
+        "p0_incidents": 0,
+        "p1_incidents": 3,
+        "p2_incidents": 7,
+        "sla_met_rate_pct": 94.7,
+        "avg_mttr_hours": 3.1
+      },
+      {
+        "monitor_date": "2026-11-27",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 97.99,
+        "p0_incidents": 0,
+        "p1_incidents": 2,
+        "p2_incidents": 6,
+        "sla_met_rate_pct": 94.3,
+        "avg_mttr_hours": 3.2
+      },
+      {
+        "monitor_date": "2026-11-28",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 98.57,
+        "p0_incidents": 0,
+        "p1_incidents": 3,
+        "p2_incidents": 6,
+        "sla_met_rate_pct": 95.1,
+        "avg_mttr_hours": 2.4
+      },
+      {
+        "monitor_date": "2026-11-29",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 98.61,
+        "p0_incidents": 0,
+        "p1_incidents": 3,
+        "p2_incidents": 4,
+        "sla_met_rate_pct": 96.1,
+        "avg_mttr_hours": 2.1
+      },
+      {
+        "monitor_date": "2026-11-30",
+        "phase": "治理上线后(D16-D30)",
+        "daily_dq_score": 99.22,
+        "p0_incidents": 0,
+        "p1_incidents": 3,
+        "p2_incidents": 5,
+        "sla_met_rate_pct": 96.6,
+        "avg_mttr_hours": 1.9
+      }
+    ]
+  },
+  "business_profit_diagnosis": {
+    "loss_making_subcategories_cnt": 3,
+    "loss_making_total_loss": -17346.36,
+    "subcategories": [
+      {
+        "category": "Furniture",
+        "sub_category": "Tables",
+        "order_cnt": 307,
+        "gmv_ordered": 206965.53,
+        "net_revenue_non_returned": 188033.92,
+        "return_rate_pct": 10.75,
+        "avg_discount_pct": 26.13,
+        "net_profit_non_returned": -15693.46,
+        "net_margin_pct": -8.35
+      },
+      {
+        "category": "Furniture",
+        "sub_category": "Bookcases",
+        "order_cnt": 224,
+        "gmv_ordered": 114880.0,
+        "net_revenue_non_returned": 106898.17,
+        "return_rate_pct": 7.14,
+        "avg_discount_pct": 21.11,
+        "net_profit_non_returned": -1584.16,
+        "net_margin_pct": -1.48
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Supplies",
+        "order_cnt": 187,
+        "gmv_ordered": 46673.54,
+        "net_revenue_non_returned": 41185.23,
+        "return_rate_pct": 9.63,
+        "avg_discount_pct": 7.68,
+        "net_profit_non_returned": -68.74,
+        "net_margin_pct": -0.17
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Fasteners",
+        "order_cnt": 213,
+        "gmv_ordered": 3012.61,
+        "net_revenue_non_returned": 2926.1,
+        "return_rate_pct": 3.29,
+        "avg_discount_pct": 8.19,
+        "net_profit_non_returned": 914.05,
+        "net_margin_pct": 31.24
+      },
+      {
+        "category": "Technology",
+        "sub_category": "Machines",
+        "order_cnt": 112,
+        "gmv_ordered": 189238.63,
+        "net_revenue_non_returned": 184557.27,
+        "return_rate_pct": 7.14,
+        "avg_discount_pct": 30.61,
+        "net_profit_non_returned": 2586.68,
+        "net_margin_pct": 1.4
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Labels",
+        "order_cnt": 346,
+        "gmv_ordered": 12486.31,
+        "net_revenue_non_returned": 11554.31,
+        "return_rate_pct": 8.09,
+        "avg_discount_pct": 6.87,
+        "net_profit_non_returned": 5143.45,
+        "net_margin_pct": 44.52
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Art",
+        "order_cnt": 730,
+        "gmv_ordered": 27019.59,
+        "net_revenue_non_returned": 25090.4,
+        "return_rate_pct": 7.26,
+        "avg_discount_pct": 7.5,
+        "net_profit_non_returned": 6030.76,
+        "net_margin_pct": 24.04
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Envelopes",
+        "order_cnt": 249,
+        "gmv_ordered": 16476.4,
+        "net_revenue_non_returned": 15381.5,
+        "return_rate_pct": 7.23,
+        "avg_discount_pct": 8.03,
+        "net_profit_non_returned": 6488.29,
+        "net_margin_pct": 42.18
+      },
+      {
+        "category": "Furniture",
+        "sub_category": "Furnishings",
+        "order_cnt": 877,
+        "gmv_ordered": 91705.16,
+        "net_revenue_non_returned": 85668.45,
+        "return_rate_pct": 9.92,
+        "avg_discount_pct": 13.83,
+        "net_profit_non_returned": 13220.37,
+        "net_margin_pct": 15.43
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Appliances",
+        "order_cnt": 451,
+        "gmv_ordered": 107532.16,
+        "net_revenue_non_returned": 98144.01,
+        "return_rate_pct": 6.21,
+        "avg_discount_pct": 16.65,
+        "net_profit_non_returned": 16062.11,
+        "net_margin_pct": 16.37
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Storage",
+        "order_cnt": 777,
+        "gmv_ordered": 223843.61,
+        "net_revenue_non_returned": 198352.31,
+        "return_rate_pct": 9.52,
+        "avg_discount_pct": 7.47,
+        "net_profit_non_returned": 18324.71,
+        "net_margin_pct": 9.24
+      },
+      {
+        "category": "Furniture",
+        "sub_category": "Chairs",
+        "order_cnt": 576,
+        "gmv_ordered": 328449.1,
+        "net_revenue_non_returned": 304058.03,
+        "return_rate_pct": 8.51,
+        "avg_discount_pct": 17.02,
+        "net_profit_non_returned": 24526.78,
+        "net_margin_pct": 8.07
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Binders",
+        "order_cnt": 1315,
+        "gmv_ordered": 203404.18,
+        "net_revenue_non_returned": 186138.57,
+        "return_rate_pct": 7.98,
+        "avg_discount_pct": 37.18,
+        "net_profit_non_returned": 30798.69,
+        "net_margin_pct": 16.55
+      },
+      {
+        "category": "Office Supplies",
+        "sub_category": "Paper",
+        "order_cnt": 1188,
+        "gmv_ordered": 78133.78,
+        "net_revenue_non_returned": 72771.63,
+        "return_rate_pct": 6.99,
+        "avg_discount_pct": 7.49,
+        "net_profit_non_returned": 31635.56,
+        "net_margin_pct": 43.47
+      },
+      {
+        "category": "Technology",
+        "sub_category": "Accessories",
+        "order_cnt": 717,
+        "gmv_ordered": 167288.52,
+        "net_revenue_non_returned": 152045.25,
+        "return_rate_pct": 7.11,
+        "avg_discount_pct": 7.84,
+        "net_profit_non_returned": 37347.08,
+        "net_margin_pct": 24.56
+      },
+      {
+        "category": "Technology",
+        "sub_category": "Phones",
+        "order_cnt": 814,
+        "gmv_ordered": 330007.05,
+        "net_revenue_non_returned": 298344.73,
+        "return_rate_pct": 7.13,
+        "avg_discount_pct": 15.46,
+        "net_profit_non_returned": 41190.19,
+        "net_margin_pct": 13.81
+      },
+      {
+        "category": "Technology",
+        "sub_category": "Copiers",
+        "order_cnt": 68,
+        "gmv_ordered": 149528.03,
+        "net_revenue_non_returned": 132508.16,
+        "return_rate_pct": 8.82,
+        "avg_discount_pct": 16.18,
+        "net_profit_non_returned": 50108.86,
+        "net_margin_pct": 37.82
+      }
+    ],
+    "discount_bands": [
+      {
+        "discount_band": "0% 无折扣",
+        "line_cnt": 4793,
+        "net_sales": 1008386.04,
+        "net_profit": 295627.37,
+        "net_margin_pct": 29.32,
+        "return_rate_pct": 6.74
+      },
+      {
+        "discount_band": "1%-20% 常规折扣",
+        "line_cnt": 3800,
+        "net_sales": 764129.76,
+        "net_profit": 92504.96,
+        "net_margin_pct": 12.11,
+        "return_rate_pct": 8.06
+      },
+      {
+        "discount_band": "21%-40% 中度折扣",
+        "line_cnt": 460,
+        "net_sales": 213024.52,
+        "net_profit": -32603.01,
+        "net_margin_pct": -15.3,
+        "return_rate_pct": 12.0
+      },
+      {
+        "discount_band": ">40% 深度倾销",
+        "line_cnt": 931,
+        "net_sales": 118117.75,
+        "net_profit": -88498.08,
+        "net_margin_pct": -74.92,
+        "return_rate_pct": 10.33
+      }
+    ]
+  }
+}
