@@ -3,8 +3,8 @@
 > **研究视角**：企业级数据治理（Metric Governance / 业财对账 / DQC 运营闭环）× 数据运营  
 > **服务对象**：数据治理委员会、财务结算部、业务运营部、商业分析（BA）与 IT 数仓团队  
 > **技术栈**：`DuckDB SQL` · `Python (Pandas / Matplotlib)` · `ECharts 本地单文件交互看板`  
-> **完整治理白皮书底稿**：[点击阅读《跨部门指标口径治理与数据质量监控白皮书》](report/跨部门指标口径治理与数据质量监控白皮书.md)  
-> **本地交互式治理大盘**：下载后浏览器双击打开 [`outputs/enterprise_dq_governance_dashboard.html`](outputs/enterprise_dq_governance_dashboard.html)
+> **在线交互式治理大盘（GitHub Pages 一键预览）**：[点击直接打开跨部门业财对账与 DQC 监控看板](https://jkw-nb.github.io/enterprise-metric-dq-governance/)  
+> **完整治理白皮书底稿**：[点击阅读《跨部门指标口径治理与数据质量监控白皮书》](report/跨部门指标口径治理与数据质量监控白皮书.md) · 本地离线版：[`outputs/enterprise_dq_governance_dashboard.html`](outputs/enterprise_dq_governance_dashboard.html)
 
 ---
 
